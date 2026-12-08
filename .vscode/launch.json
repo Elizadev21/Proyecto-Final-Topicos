@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Depurar API (FastAPI)", "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["api.main:app", "--port", "8000"], "cwd": "${workspaceFolder}", "justMyCode": true },
+    { "name": "Agente por consola (reseña de ejemplo)", "type": "debugpy", "request": "launch",
+      "module": "agente_hoteles.agente", "args": ["La atención fue excelente y el desayuno delicioso"],
+      "cwd": "${workspaceFolder}", "justMyCode": true },
+    { "name": "Verificar LLM (Ollama)", "type": "debugpy", "request": "launch",
+      "module": "agente_hoteles.verificar_llm", "cwd": "${workspaceFolder}", "justMyCode": true },
+    { "name": "Pruebas del agente (Etapa 9)", "type": "debugpy", "request": "launch",
+      "module": "agente_hoteles.pruebas", "cwd": "${workspaceFolder}", "justMyCode": true }
+  ]
+}

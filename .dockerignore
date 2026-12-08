@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.venv*
+venv*
+frontend/node_modules
+frontend/dist
+agente_hoteles/logs/*.jsonl
+agente_hoteles/.env

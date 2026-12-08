@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+.venv*/
+venv*/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Temporales de Office (p. ej. al abrir muestra_etiquetas.xlsx)
+~$*
+
+# Frontend
+node_modules/
+dist/
+.pytest_cache/
+
+# Agente: credenciales y registros de uso real
+agente_hoteles/.env
+agente_hoteles/logs/ejecucion.jsonl

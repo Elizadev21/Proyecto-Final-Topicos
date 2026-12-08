@@ -1,0 +1,16 @@
+# Dependencias para ejecutar el agente, la API y las pruebas.
+# Versiones fijadas: el modelo se guardó con estas (ver docs/informe_etapa1.md).
+# Instalar desde la RAÍZ del proyecto:  pip install -r agente_hoteles/requirements.txt
+numpy==2.5.4
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+nltk==3.9.2
+pandas==3.0.2
+openpyxl==3.1.5
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.14.2
+httpx==0.28.1
+python-dotenv==1.1.1
+pytest==8.4.2

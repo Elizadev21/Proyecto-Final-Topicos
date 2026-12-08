@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Crear entorno e instalar dependencias (Python)",
+      "type": "shell",
+      "command": "python -m venv .venv && ${workspaceFolder}/.venv/bin/python -m pip install -r agente_hoteles/requirements.txt",
+      "windows": { "command": "python -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -r agente_hoteles\\requirements.txt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Instalar dependencias del frontend",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "API (puerto 8000)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m uvicorn api.main:app --port 8000 --reload",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m uvicorn api.main:app --port 8000 --reload" },
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^$" }, "background": { "activeOnStart": true, "beginsPattern": "^INFO: +Will watch", "endsPattern": "Application startup complete" } }
+    },
+    {
+      "label": "Frontend (puerto 5173)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Levantar TODO (API + Frontend)",
+      "dependsOn": ["API (puerto 8000)", "Frontend (puerto 5173)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Verificar el LLM (Ollama) antes de la defensa",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m agente_hoteles.verificar_llm",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m agente_hoteles.verificar_llm" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ejecutar pruebas del agente (matriz de la Etapa 9)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m agente_hoteles.pruebas",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m agente_hoteles.pruebas" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ejecutar pytest (todas las pruebas)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m pytest",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m pytest" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

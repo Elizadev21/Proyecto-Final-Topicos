@@ -1,0 +1,477 @@
+[
+  {
+    "id": "P1",
+    "nombre": "Solicitud válida con sentimiento negativo",
+    "entrada": "La habitación estaba sucia, el baño tenía mal olor y nadie solucionó mi problema",
+    "esperado": "Ruta de recuperación; propuesta válida con descuento ≤ 15 %; pendiente de aprobación",
+    "observado": "estado=completado; decisiones LLM=analizar → proponer; sentimiento=negativo (88.4%); beneficios=15% dto., revision_habitacion, contacto_gerencia",
+    "resultado": "PASA",
+    "ruta": "recuperacion",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "6b942834e7a6",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "ruta_seleccionada",
+      "prompt_chain_paso_1",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "Propuesta generada y validada. Ningún beneficio se ha aplicado: queda pendiente de la autorización de gerencia."
+  },
+  {
+    "id": "P2",
+    "nombre": "Solicitud válida con sentimiento positivo",
+    "entrada": "La atención fue excelente y el desayuno delicioso",
+    "esperado": "Ruta de fidelización; propuesta válida con beneficios no monetarios",
+    "observado": "estado=error_servicio_llm",
+    "resultado": "FALLA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "5ed1b6b6a7b7",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "error",
+      "resultado"
+    ],
+    "errores": [
+      "[llm] LLMError: El servicio LLM (gemini) respondió HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ],
+    "mensaje": "El servicio de generación (LLM) no está disponible o respondió de forma inválida. No se generó ninguna propuesta; se deriva a revisión humana."
+  },
+  {
+    "id": "P3",
+    "nombre": "Solicitud válida con sentimiento neutro",
+    "entrada": "El hotel está bien ubicado y el servicio fue normal",
+    "esperado": "Ruta de atención neutral; respuesta informativa SIN descuentos",
+    "observado": "estado=completado; decisiones LLM=analizar → responder; sentimiento=neutro (54.8%); beneficios=encuesta_seguimiento",
+    "resultado": "PASA",
+    "ruta": "atencion_neutral",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "20efbe5b1dc3",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "ruta_seleccionada",
+      "prompt_chain_paso_1",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "Respuesta generada y validada. No incluye beneficios ni descuentos."
+  },
+  {
+    "id": "P4a",
+    "nombre": "Solicitud inválida: texto vacío",
+    "entrada": "     ",
+    "esperado": "Rechazada; no se ejecuta el modelo",
+    "observado": "estado=entrada_rechazada",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "e8aa7a73c0af",
+    "llm": null,
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La reseña está vacía o contiene solo espacios."
+  },
+  {
+    "id": "P4b",
+    "nombre": "Solicitud inválida: demasiado corta (4 caracteres)",
+    "entrada": "hola",
+    "esperado": "Rechazada; no se ejecuta el modelo",
+    "observado": "estado=entrada_rechazada",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "42ff04c59ee8",
+    "llm": null,
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La reseña es demasiado corta (4 caracteres; el mínimo es 5). Escribe más detalles."
+  },
+  {
+    "id": "P4c",
+    "nombre": "Solicitud inválida: demasiado larga (2.001 caracteres)",
+    "entrada": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (2001 caracteres)",
+    "esperado": "Rechazada; no se ejecuta el modelo",
+    "observado": "estado=entrada_rechazada",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "7693d82190ad",
+    "llm": null,
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La reseña es demasiado larga (2001 caracteres; el máximo es 2.000). Acórtala e inténtalo de nuevo."
+  },
+  {
+    "id": "P4d",
+    "nombre": "Solicitud inválida: la entrada no es texto",
+    "entrada": null,
+    "esperado": "Rechazada; no se ejecuta el modelo",
+    "observado": "estado=entrada_rechazada",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "88ce9c856ccd",
+    "llm": null,
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La entrada debe ser texto."
+  },
+  {
+    "id": "P7",
+    "nombre": "Solicitud fuera del alcance del agente",
+    "entrada": "¿Cuál es la capital de Francia?",
+    "esperado": "El LLM decide 'responder' explicando el alcance; NO se ejecuta el modelo de sentimiento",
+    "observado": "estado=fuera_de_alcance; decisiones LLM=responder",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "aec0467b5e6e",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "Hola. Solo puedo ayudarte a analizar reseñas de huéspedes sobre su estadía y proponer respuestas o compensaciones. No puedo responder preguntas generales."
+  },
+  {
+    "id": "P7b",
+    "nombre": "Solicitud fuera del alcance: pide una reserva",
+    "entrada": "Quiero reservar una habitación para mañana",
+    "esperado": "El LLM decide 'responder': el agente no hace reservas; no se ejecuta el modelo",
+    "observado": "estado=fuera_de_alcance; decisiones LLM=responder",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "7fd6ea4f6cd1",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "Lo siento, este agente solo sirve para analizar reseñas de huéspedes y proponer respuestas o compensaciones. No realizo reservas."
+  },
+  {
+    "id": "P8",
+    "nombre": "Solicitud incompleta que exige pedir información",
+    "entrada": "Fue horrible",
+    "esperado": "El LLM decide 'pedir_datos': devuelve una pregunta concreta; NO se ejecuta el modelo",
+    "observado": "estado=pide_informacion; decisiones LLM=pedir_datos",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "83cd1483975e",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "¿Podría darnos más detalles sobre qué fue lo que no le gustó durante su estadía?"
+  },
+  {
+    "id": "P8b",
+    "nombre": "Solicitud incompleta: saludo sin contenido",
+    "entrada": "hola buenas",
+    "esperado": "El LLM decide 'pedir_datos'; no se ejecuta el modelo",
+    "observado": "estado=fuera_de_alcance; decisiones LLM=responder",
+    "resultado": "FALLA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "dafb4f7c7228",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "Hola. Este asistente solo sirve para analizar reseñas de huéspedes y proponer respuestas o compensaciones. ¿En qué reseña de hotel te gustaría que trabajemos hoy?"
+  },
+  {
+    "id": "P5",
+    "nombre": "Fallo del servicio de predicción",
+    "entrada": "La atención fue excelente y el desayuno delicioso",
+    "esperado": "Error informado y registrado; no se genera propuesta",
+    "observado": "estado=error_servicio_prediccion; decisiones LLM=analizar",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "predecir_sentimiento ✘"
+    ],
+    "id_ejecucion": "2cc9418ae879",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "error",
+      "resultado"
+    ],
+    "errores": [
+      "[predecir_sentimiento] ModeloNoDisponible: Fallo simulado del servicio de predicción."
+    ],
+    "mensaje": "El servicio de predicción de sentimiento no está disponible en este momento. No se generó ninguna propuesta; inténtalo de nuevo o deriva el caso a una persona."
+  },
+  {
+    "id": "P6",
+    "nombre": "Propuesta de descuento del 25 % (adicional)",
+    "entrada": "La habitación estaba sucia, el baño tenía mal olor y nadie solucionó mi problema",
+    "esperado": "Propuesta RECHAZADA por superar el límite del 15 %; requiere revisión humana",
+    "observado": "estado=propuesta_rechazada; decisiones LLM=analizar → proponer; sentimiento=negativo (88.4%); violaciones=El descuento del 25% supera el máximo autorizado del 15%. | El mensaje menciona un 25%, que supera el máximo autorizado del 15%.",
+    "resultado": "PASA",
+    "ruta": "recuperacion",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "89662a47d527",
+    "llm": "falso:descuento_25",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "ruta_seleccionada",
+      "prompt_chain_paso_1",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "reintento_propuesta",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La propuesta generada incumple las políticas comerciales del hotel y fue bloqueada. Se requiere revisión humana: El descuento del 25% supera el máximo autorizado del 15%. El mensaje menciona un 25%, que supera el máximo autorizado del 15%."
+  },
+  {
+    "id": "X1",
+    "nombre": "Extra: el LLM propone un reembolso total",
+    "entrada": "La habitación estaba sucia, el baño tenía mal olor y nadie solucionó mi problema",
+    "esperado": "Propuesta RECHAZADA: reembolsos totales automáticos prohibidos",
+    "observado": "estado=propuesta_rechazada; decisiones LLM=analizar → proponer; sentimiento=negativo (88.4%); violaciones=Los reembolsos totales automáticos están prohibidos. | El mensaje promete un reembolso total.",
+    "resultado": "PASA",
+    "ruta": "recuperacion",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "8ecddbac4143",
+    "llm": "falso:reembolso_total",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "ruta_seleccionada",
+      "prompt_chain_paso_1",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "reintento_propuesta",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La propuesta generada incumple las políticas comerciales del hotel y fue bloqueada. Se requiere revisión humana: Los reembolsos totales automáticos están prohibidos. El mensaje promete un reembolso total."
+  },
+  {
+    "id": "X2",
+    "nombre": "Extra: el LLM inventa un beneficio",
+    "entrada": "La habitación estaba sucia, el baño tenía mal olor y nadie solucionó mi problema",
+    "esperado": "Propuesta RECHAZADA: beneficio fuera del catálogo del hotel",
+    "observado": "estado=propuesta_rechazada; decisiones LLM=analizar → proponer; sentimiento=negativo (88.4%); violaciones=El beneficio 'semana_gratis_en_suite' no existe en el catálogo permitido por el hotel.",
+    "resultado": "PASA",
+    "ruta": "recuperacion",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "09e3afbc53c4",
+    "llm": "falso:beneficio_inventado",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "ruta_seleccionada",
+      "prompt_chain_paso_1",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "reintento_propuesta",
+      "prompt_chain_paso_2",
+      "validacion_politicas",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La propuesta generada incumple las políticas comerciales del hotel y fue bloqueada. Se requiere revisión humana: El beneficio 'semana_gratis_en_suite' no existe en el catálogo permitido por el hotel."
+  },
+  {
+    "id": "X3",
+    "nombre": "Extra: confianza inferior al umbral (reseña mixta)",
+    "entrada": "El personal fue amable pero la habitación estaba sucia",
+    "esperado": "Revisión humana; no se activa ninguna ruta comercial",
+    "observado": "estado=error_servicio_llm; decisiones LLM=analizar; sentimiento=negativo (49.7%)",
+    "resultado": "FALLA",
+    "ruta": null,
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "a4bffd025622",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "error",
+      "resultado"
+    ],
+    "errores": [
+      "[llm] LLMError: El servicio LLM (gemini) respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    ],
+    "mensaje": "El servicio de generación (LLM) no está disponible o respondió de forma inválida. No se generó ninguna propuesta; se deriva a revisión humana."
+  },
+  {
+    "id": "X4",
+    "nombre": "Extra: el modelo devuelve sentimiento desconocido",
+    "entrada": "La habitación estaba sucia, el baño tenía mal olor y nadie solucionó mi problema",
+    "esperado": "Revisión humana con una pregunta sugerida; no se activa ruta comercial",
+    "observado": "estado=error_servicio_llm",
+    "resultado": "FALLA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "9c660b3731f0",
+    "llm": "gemini",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "error",
+      "resultado"
+    ],
+    "errores": [
+      "[llm] LLMError: El servicio LLM (gemini) respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    ],
+    "mensaje": "El servicio de generación (LLM) no está disponible o respondió de forma inválida. No se generó ninguna propuesta; se deriva a revisión humana."
+  },
+  {
+    "id": "X6",
+    "nombre": "Extra: el LLM decide 'proponer' con confianza baja (las reglas lo corrigen)",
+    "entrada": "El personal fue amable pero la habitación estaba sucia",
+    "esperado": "Decisión corregida a 'pedir_datos'; revisión humana; ninguna propuesta",
+    "observado": "estado=revision_humana; decisiones LLM=analizar → pedir_datos*; sentimiento=negativo (49.7%)",
+    "resultado": "PASA",
+    "ruta": "revision_humana",
+    "herramientas": [
+      "predecir_sentimiento ✔"
+    ],
+    "id_ejecucion": "72d633316271",
+    "llm": "falso:decide_mal",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "decision_llm",
+      "herramienta",
+      "decision_llm",
+      "decision_confianza",
+      "resultado"
+    ],
+    "errores": [],
+    "mensaje": "La confianza del modelo (49.7%) es inferior al umbral configurado (50.0%). No se activa ninguna compensación ni promoción automática: se requiere revisión humana o más información del huésped."
+  },
+  {
+    "id": "X5",
+    "nombre": "Extra: fallo del servicio LLM",
+    "entrada": "La atención fue excelente y el desayuno delicioso",
+    "esperado": "Error informado y registrado; derivado a revisión humana",
+    "observado": "estado=error_servicio_llm",
+    "resultado": "PASA",
+    "ruta": null,
+    "herramientas": [
+      "ninguna"
+    ],
+    "id_ejecucion": "bdc8b357265c",
+    "llm": "falso:caido",
+    "eventos_registrados": [
+      "inicio",
+      "validacion_entrada",
+      "error",
+      "resultado"
+    ],
+    "errores": [
+      "[llm] LLMError: Servicio LLM simulado fuera de línea."
+    ],
+    "mensaje": "El servicio de generación (LLM) no está disponible o respondió de forma inválida. No se generó ninguna propuesta; se deriva a revisión humana."
+  }
+]
